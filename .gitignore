@@ -1,0 +1,9 @@
+# Build & temporary test artifacts
+*.exe
+*.o
+*.obj
+*.out
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db

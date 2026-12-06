@@ -1,0 +1,14 @@
+# 复制到新项目根目录并重命名为 .clangd（搭配 CMake 导出的 compile_commands.json 使用）
+CompileFlags:
+  Add:
+    - --target=arm-none-eabi
+    - -Wno-unknown-warning-option
+  Remove:
+    - -mthumb-interwork
+    - -specs=*
+
+Diagnostics:
+  UnusedIncludes: None
+  Suppress:
+    - drv_unknown_argument
+    - pp_including_mainfile_in_preamble
