@@ -7,6 +7,7 @@
 | 卡片路径 | 标签 (`tags`) | 状态 | 一句话核心摘要 |
 | :--- | :--- | :--- | :--- |
 | [stm32-cubemx/cubemx-decouple-and-callback.md](stm32-cubemx/cubemx-decouple-and-callback.md) | `stm32, cubemx, uart, dma, idle, ore` | `verified` | CubeMX 单行入口解耦、串口不定长 `ReceiveToIdle_DMA` 接收及 ORE 溢出锁死恢复标准范式 |
+| [stm32-cubemx/g4-adc-clock-and-polling.md](stm32-cubemx/g4-adc-clock-and-polling.md) | `stm32g4, adc, clock, eoc, ovr, polling` | `verified` | STM32G4 170 MHz 下 `fADC<=60 MHz` 须用 `SYNC_PCLK_DIV4`，配合 `EOC_SINGLE_CONV`、`OVR` 清理与无条件 `HAL_ADC_Stop` 轮询多通道 |
 
 ## 2. 通信总线与协议 (`bus-protocols/`)
 | 卡片路径 | 标签 (`tags`) | 状态 | 一句话核心摘要 |
@@ -21,4 +22,4 @@
 ## 4. 顶层软件架构蓝图与迁移核查单 (`patterns/` & `checklists/`)
 | 卡片路径 | 标签 (`tags`) | 状态 | 一句话核心摘要 |
 | :--- | :--- | :--- | :--- |
-| *(待项目拆车提纯，仅存 <=60 行的状态转换图与接口契约，禁止整包塞入旧工程源码)* | - | - | - |
+| [patterns/int64-exact-window-variance.md](patterns/int64-exact-window-variance.md) | `c, statistics, variance, uint64, isqrt, embedded` | `verified` | 用 `uint64_t` 纯整数恒等式 `(n*sumsq - sum^2) / n^2` 计算窗口方差，彻底避开均值截断与 `float` 大数吃小数坑 |
