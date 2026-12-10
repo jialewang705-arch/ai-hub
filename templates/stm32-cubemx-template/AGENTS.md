@@ -23,6 +23,7 @@
 - **架构违规依赖与内存占用检查**：
   `python E:/ai-hub/toolkits/scripts/check_arch_deps.py User/app`
   `python E:/ai-hub/toolkits/scripts/analyze_map_size.py "[TODO: MDK-ARM/xxx/xxx.map 或 build/target/xxx.map]"`
+- **SWD 烧录校验（可选，仅在用户明确授权烧录时手动或指令调用）**：`powershell -ExecutionPolicy Bypass -File E:/ai-hub/toolkits/scripts/stm32_flash.ps1 -ElfPath "[TODO: build/Debug/xxx.elf]"`
 
 ## 4. 渐进式上下文路由表（按需触发，勿全量预载）
 | 当前任务阶段 | 激活工作流 / 查阅索引 |

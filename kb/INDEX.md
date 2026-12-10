@@ -8,6 +8,7 @@
 | :--- | :--- | :--- | :--- |
 | [stm32-cubemx/cubemx-decouple-and-callback.md](stm32-cubemx/cubemx-decouple-and-callback.md) | `stm32, cubemx, uart, dma, idle, ore` | `verified` | CubeMX 单行入口解耦、串口不定长 `ReceiveToIdle_DMA` 接收及 ORE 溢出锁死恢复标准范式 |
 | [stm32-cubemx/g4-adc-clock-and-polling.md](stm32-cubemx/g4-adc-clock-and-polling.md) | `stm32g4, adc, clock, eoc, ovr, polling` | `verified` | STM32G4 170 MHz 下 `fADC<=60 MHz` 须用 `SYNC_PCLK_DIV4`，配合 `EOC_SINGLE_CONV`、`OVR` 清理与无条件 `HAL_ADC_Stop` 轮询多通道 |
+| [stm32-cubemx/newlib-nano-64bit-printf.md](stm32-cubemx/newlib-nano-64bit-printf.md) | `stm32, arm-gcc, newlib-nano, printf, int64, lld` | `verified` | ARM-GCC `--specs=nano.specs` 裁剪了 `%lld/%llu` 支持，改用无 UB 纯 C 64 位整数转串函数避免静默乱码与 Flash 膨胀 |
 
 ## 2. 通信总线与协议 (`bus-protocols/`)
 | 卡片路径 | 标签 (`tags`) | 状态 | 一句话核心摘要 |
