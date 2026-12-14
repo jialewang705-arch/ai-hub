@@ -24,3 +24,9 @@
 | 卡片路径 | 标签 (`tags`) | 状态 | 一句话核心摘要 |
 | :--- | :--- | :--- | :--- |
 | [patterns/int64-exact-window-variance.md](patterns/int64-exact-window-variance.md) | `c, statistics, variance, uint64, isqrt, embedded` | `verified` | 用 `uint64_t` 纯整数恒等式 `(n*sumsq - sum^2) / n^2` 计算窗口方差，彻底避开均值截断与 `float` 大数吃小数坑 |
+| [patterns/fixed-point-scale-and-hysteresis.md](patterns/fixed-point-scale-and-hysteresis.md) | `c, fixed-point, rounding, hysteresis, calibration, fail-safe` | `verified` | 禁用浮点时的纯整数无 UB 双向对称四舍五入缩放、calibrated 门控与施密特滞回故障监控标准范式 |
+
+## 5. 功率驱动与模拟硬件实战 (`hardware-power/`)
+| 卡片路径 | 标签 (`tags`) | 状态 | 一句话核心摘要 |
+| :--- | :--- | :--- | :--- |
+| [hardware-power/monolithic-bridge-shunt-bypass.md](hardware-power/monolithic-bridge-shunt-bypass.md) | `motor-driver, stspin830, shunt, calibration, bypass` | `verified` | 单片集成三相桥（如 STSPIN830）在 MOSFET 全关断、经外部端子强行灌流走体二极管时，GND/EPAD→OUTx 寄生衬底通路会分流 14%–36% 采样电阻电流；标定须直连 SENSE 节点或主动导通下管 |
