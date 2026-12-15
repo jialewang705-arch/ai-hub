@@ -9,6 +9,7 @@
 | [stm32-cubemx/cubemx-decouple-and-callback.md](stm32-cubemx/cubemx-decouple-and-callback.md) | `stm32, cubemx, uart, dma, idle, ore` | `verified` | CubeMX 单行入口解耦、串口不定长 `ReceiveToIdle_DMA` 接收及 ORE 溢出锁死恢复标准范式 |
 | [stm32-cubemx/g4-adc-clock-and-polling.md](stm32-cubemx/g4-adc-clock-and-polling.md) | `stm32g4, adc, clock, eoc, ovr, polling` | `verified` | STM32G4 170 MHz 下 `fADC<=60 MHz` 须用 `SYNC_PCLK_DIV4`，配合 `EOC_SINGLE_CONV`、`OVR` 清理与无条件 `HAL_ADC_Stop` 轮询多通道 |
 | [stm32-cubemx/newlib-nano-64bit-printf.md](stm32-cubemx/newlib-nano-64bit-printf.md) | `stm32, arm-gcc, newlib-nano, printf, int64, lld` | `verified` | ARM-GCC `--specs=nano.specs` 裁剪了 `%lld/%llu` 支持，改用无 UB 纯 C 64 位整数转串函数避免静默乱码与 Flash 膨胀 |
+| [stm32-cubemx/isr-hotpath-o2-and-no-64bit-div.md](stm32-cubemx/isr-hotpath-o2-and-no-64bit-div.md) | `stm32, cmake, arm-gcc, isr, performance, int64` | `verified` | 20 kHz 等高频 ISR 在 Debug(-O0) 下严禁调用 64 位软件除法，应改用 32 位移位/UDIV 并通过 CMake 单文件 -O2 编译热点 |
 
 ## 2. 通信总线与协议 (`bus-protocols/`)
 | 卡片路径 | 标签 (`tags`) | 状态 | 一句话核心摘要 |
@@ -30,3 +31,4 @@
 | 卡片路径 | 标签 (`tags`) | 状态 | 一句话核心摘要 |
 | :--- | :--- | :--- | :--- |
 | [hardware-power/monolithic-bridge-shunt-bypass.md](hardware-power/monolithic-bridge-shunt-bypass.md) | `motor-driver, stspin830, shunt, calibration, bypass` | `verified` | 单片集成三相桥（如 STSPIN830）在 MOSFET 全关断、经外部端子强行灌流走体二极管时，GND/EPAD→OUTx 寄生衬底通路会分流 14%–36% 采样电阻电流；标定须直连 SENSE 节点或主动导通下管 |
+| [hardware-power/tim1-center-aligned-lowside-shunt-sync.md](hardware-power/tim1-center-aligned-lowside-shunt-sync.md) | `stm32, tim1, center-aligned, lowside-shunt, adc, trgo` | `verified` | 中央对齐 PWM1 高有效低边采样时下管全导通窗中心在 CNT=ARR（非 0），须用内部 CH4(PWM2)->TRGO2 触发注入采样并主动对齐初值 CCR |
