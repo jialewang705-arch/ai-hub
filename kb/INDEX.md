@@ -28,6 +28,7 @@
 | :--- | :--- | :--- | :--- |
 | [patterns/int64-exact-window-variance.md](patterns/int64-exact-window-variance.md) | `c, statistics, variance, uint64, isqrt, embedded` | `verified` | 用 `uint64_t` 纯整数恒等式 `(n*sumsq - sum^2) / n^2` 计算窗口方差，彻底避开均值截断与 `float` 大数吃小数坑 |
 | [patterns/fixed-point-scale-and-hysteresis.md](patterns/fixed-point-scale-and-hysteresis.md) | `c, fixed-point, rounding, hysteresis, calibration, fail-safe` | `verified` | 禁用浮点时的纯整数无 UB 双向对称四舍五入缩放、calibrated 门控与施密特滞回故障监控标准范式 |
+| [patterns/fixed-point-staggered-enc-pll.md](patterns/fixed-point-staggered-enc-pll.md) | `c, fixed-point, pll, observer, encoder, staggered-isr, foc` | `verified` | 用零除法二阶临界阻尼离散跟踪型 PLL (z=(r,r) 辛欧拉) 替代低速 M 法测速，并在 20 kHz ISR 内与 200 Hz 外环错峰执行避免推高 WCET |
 
 ## 5. 功率驱动与模拟硬件实战 (`hardware-power/`)
 | 卡片路径 | 标签 (`tags`) | 状态 | 一句话核心摘要 |
